@@ -59,13 +59,17 @@ export class CustomerAddress implements OnInit {
 
                     // check if the there's another billing address available
                     // if not warn the user and don't proceed
-                    const addressWithBilling = this.addressList().filter((a) => a.type != 'SHIPPING');
+                    const addressWithBilling = this.addressList().filter((a) => a.type === 'BILLING' || a.type === 'BILLING_AND_SHIPPING');
 
-                    if (addressWithBilling.length > 2) {
+                    if (addressWithBilling.length >= 2) {
                         this.HttpCustomerService.deleteAddress(addressId).subscribe({
                             next: () => {
                                 this.addressList.update((arr) => arr.filter(a => a.id != addressId));
-                                this.snackBarService.open("Address deleted successfully!");
+                                this.snackBarService.open("Address deleted successfully!", undefined, {
+                                    panelClass: ['successSnackBar'],
+                                    horizontalPosition: "end",
+                                    verticalPosition: "top",
+                                });
                             }
                         })
                     } else {
@@ -92,7 +96,13 @@ export class CustomerAddress implements OnInit {
                     this.HttpCustomerService.createAddress(value).subscribe({
                         next: (res) => {
                             this.addressList.update(list => [...list, res]);
-                            this.snackBarService.open("Address added successfully!")
+
+                            this.snackBarService.open("Address added successfully!", undefined, {
+                                panelClass: ['successSnackBar'],
+                                horizontalPosition: "end",
+                                verticalPosition: "top",
+                            });
+
                         }
                     });
                 }
@@ -121,7 +131,12 @@ export class CustomerAddress implements OnInit {
                                 list.map(adr => (adr.id === toUpdate.id ? toUpdate as IdentifiedAddress : adr))
                             );
 
-                            this.snackBarService.open("Address updated successfully!");
+                            this.snackBarService.open("Address updated successfully!", undefined, {
+                                panelClass: ['successSnackBar'],
+                                horizontalPosition: "end",
+                                verticalPosition: "top",
+                            });
+
                         }
                     })
                 }

@@ -12,6 +12,20 @@
   ));
 }
 
+.errorSnackBar {
+    @include mat.snack-bar-overrides((
+        supporting-text-color: white,
+        container-color: oklch(57.7% 0.245 27.325) // tailwind's red-600
+    ));
+}
+
+.successSnackBar {
+    @include mat.snack-bar-overrides((
+        supporting-text-color: white,
+        container-color: oklch(53.2% 0.157 131.589) // tailwind's red-600
+    ));
+}
+
 html {
   height: 100%;
   @include mat.theme(

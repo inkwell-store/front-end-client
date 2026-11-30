@@ -10,8 +10,8 @@ import { NotFound } from './pages/not-found/not-found';
 import { userAuthenticatedGuard } from './guards/user-authenticated-guard';
 
 export const routes: Routes = [
-    { path: 'login', component: Login, canMatch: [userAuthenticatedGuard] },
-    { path: 'create-account', component: AccountCreation, canActivate: [userAuthenticatedGuard] },
+    { path: 'login', component: Login },
+    { path: 'create-account', component: AccountCreation },
     { path: 'home', component: Home },
 
     {

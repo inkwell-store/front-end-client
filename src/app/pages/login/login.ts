@@ -10,11 +10,22 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatDividerModule } from '@angular/material/divider';
 import { ActivatedRoute, Router, RouterLink } from "@angular/router";
 import { AuthService } from '../../services/auth-service';
-
+import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
+import { HttpErrorEnum } from '../../enums/HttpErrorEnum';
 
 @Component({
     selector: 'app-login',
-    imports: [RouterLink, MatDividerModule, MatCardModule, MatButtonModule, MatInputModule, MatFormFieldModule, ReactiveFormsModule, MatProgressSpinnerModule],
+    imports: [
+        RouterLink,
+        MatDividerModule,
+        MatCardModule,
+        MatButtonModule,
+        MatInputModule,
+        MatFormFieldModule,
+        ReactiveFormsModule,
+        MatProgressSpinnerModule,
+        MatSnackBarModule
+    ],
     templateUrl: './login.html',
     styleUrl: './login.css',
 })
@@ -24,6 +35,7 @@ export class Login implements OnInit {
     private readonly authService: AuthService = inject(AuthService);
     private readonly routerService: Router = inject(Router);
     private readonly activatedRoute: ActivatedRoute = inject(ActivatedRoute);
+    private readonly snackBar = inject(MatSnackBar);
 
     private redirectToAfterLogin: string | null = null;
 
@@ -59,6 +71,17 @@ export class Login implements OnInit {
                         this.routerService.navigateByUrl("home");
                     } else {
                         this.routerService.navigateByUrl(this.redirectToAfterLogin);
+                    }
+                },
+                error: (response) => {
+                    console.log(response);
+                    if(response.error.error === HttpErrorEnum.AUTHENTICATION_ERROR) {
+                        const e: string = response.error.message;
+                        this.snackBar.open(e, undefined, {
+                            panelClass: ['errorSnackBar'],
+                            horizontalPosition: "end",
+                            verticalPosition: "top",
+                        });
                     }
                 }
             })

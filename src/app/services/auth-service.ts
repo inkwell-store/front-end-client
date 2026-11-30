@@ -47,7 +47,7 @@ export class AuthService {
     }
 
     isUserAuthenticated(): boolean {
-        return this.session === null;
+        return this.isUserAuthenticated$.value;
     }
 
     clearSession(): void {

@@ -64,7 +64,12 @@ export class CustomerProfile implements OnInit {
                     this.httpCustomerService.patchProfile(value).subscribe({
                         next: (response) => {
                             this.profileInfo.set(response);
-                            this.snackBarService.open("Profile updated successfully!");
+
+                            this.snackBarService.open("Profile updated successfully!", undefined, {
+                                panelClass: ['successSnackBar'],
+                                horizontalPosition: "end",
+                                verticalPosition: "top",
+                            });
                         }
                     })
                 }
