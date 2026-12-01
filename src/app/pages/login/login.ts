@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, signal, WritableSignal } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
 import { MatInputModule } from '@angular/material/input';
@@ -39,14 +39,14 @@ export class Login implements OnInit {
 
     private redirectToAfterLogin: string | null = null;
 
-    showSpinner: boolean = false;
+    showSpinner: WritableSignal<boolean> = signal(false);
 
     loginFormGroup: FormGroup = new FormGroup({
-        email: new FormControl('wilsondbarbosa@gmail.com', [
+        email: new FormControl('', [
             Validators.required,
             Validators.email
         ]),
-        password: new FormControl('wilsondbarbosa@gmail.com', [
+        password: new FormControl('', [
             Validators.required,
             Validators.minLength(8)
         ])
@@ -62,6 +62,8 @@ export class Login implements OnInit {
 
             let credential: Credential = this.loginFormGroup.value as Credential;
 
+            this.showSpinner.set(true);
+
             this.httpService.loginCredential(credential).subscribe({
                 next: (response) => {
                     this.authService.initiateSession(response.token);
@@ -75,6 +77,13 @@ export class Login implements OnInit {
                 },
                 error: (response) => {
                     console.log(response);
+
+                    this.showSpinner.set(false);
+
+                    this.loginFormGroup.get('email')?.setErrors({
+                        accountNotRegistered: true
+                    });
+
                     if(response.error.error === HttpErrorEnum.AUTHENTICATION_ERROR) {
                         const e: string = response.error.message;
                         this.snackBar.open(e, undefined, {

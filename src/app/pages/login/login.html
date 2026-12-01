@@ -1,20 +1,23 @@
-<mat-card appearance="outlined" class="p-3 my-10 mx-auto max-w-xs">
+<mat-card appearance="outlined" class="p-4 my-10 mx-auto max-w-xs">
 
     <header class="text-2xl mb-5">Login</header>
 
     <form (ngSubmit)="requestLogin()" [formGroup]="loginFormGroup" class="flex flex-col gap-2">
-        <mat-form-field class="w-full">
+        <mat-form-field class="w-full" appearance="outline">
             <mat-label>email</mat-label>
             <input type="email" matInput formControlName="email" required>
             @if (loginFormGroup.get('email')?.hasError('email')) {
             <mat-error>Please enter a valid email address</mat-error>
             }
-            @if (loginFormGroup.get('email')?.hasError('required')) {
+            @else if (loginFormGroup.get('email')?.hasError('required')) {
             <mat-error>email is <strong>required</strong></mat-error>
+            }
+            @else if(loginFormGroup.get('email')?.hasError('accountNotRegistered')) {
+            <mat-error>account does not exist</mat-error>
             }
         </mat-form-field>
 
-        <mat-form-field class="w-full">
+        <mat-form-field class="w-full" appearance="outline">
             <mat-label>password</mat-label>
             <input type="password" matInput formControlName="password" required>
             @if (loginFormGroup.get('password')?.hasError('minlength')) {
@@ -28,9 +31,9 @@
 
         <div class="flex flex-col items-center gap-3">
 
-            @if (showSpinner) {
+            @if (showSpinner()) {
             <div class="flex justify-center items-center w-10 h-10">
-                <mat-spinner class="border"></mat-spinner>
+                <mat-spinner class=""></mat-spinner>
             </div>
             }@else {
             <button class="w-full" matButton="filled" type="submit">login</button>

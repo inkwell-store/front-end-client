@@ -87,7 +87,9 @@ export class CustomerAddress implements OnInit {
     newAddress(): void {
 
         const addressDialog = this.dialogService.open(AddressForm, {
-            data: { address: undefined }
+            data: { address: undefined },
+            maxWidth: '800px',
+            width: '800px'
         });
 
         addressDialog.afterClosed().subscribe({
@@ -116,7 +118,9 @@ export class CustomerAddress implements OnInit {
         const { id, ...updated } = address
 
         const addressDialog = this.dialogService.open(AddressForm, {
-            data: { address: updated }
+            data: { address: updated },
+            maxWidth: '800px',
+            width: '800px'
         });
 
         addressDialog.afterClosed().subscribe({

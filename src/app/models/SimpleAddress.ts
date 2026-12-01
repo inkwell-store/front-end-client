@@ -1,7 +1,7 @@
 export interface SimpleAddress {
     name?: string;
     street: string;
-    number: number;
+    number: string;
     city: string;
     state: string;
     postalCode: string;

@@ -32,8 +32,8 @@ export class ProfileForm implements OnInit {
     readonly data = inject<{profile: PatchableProfile }>(MAT_DIALOG_DATA);
 
     profileFormGroup: FormGroup = new FormGroup({
-        firstName: new FormControl('', [Validators.required]),
-        lastName: new FormControl('',[Validators.required]),
+        firstName: new FormControl('', [Validators.required, Validators.minLength(3), Validators.maxLength(100)]),
+        lastName: new FormControl('',[Validators.required, Validators.minLength(3), Validators.maxLength(100)]),
         dateOfBirth: new FormControl(),
     });
 

@@ -1,7 +1,7 @@
 export interface PatchableAddreess {
     id: number;
     street?: string;
-    number?: number;
+    number?: string;
     city?: string;
     state?: string;
     postalCode?: string;

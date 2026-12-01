@@ -1,21 +1,26 @@
-<mat-card appearance="outlined" class="p-3 my-10 mx-auto max-w-xs">
+<mat-card appearance="outlined" class="p-4 my-10 mx-auto max-w-xs">
 
     <header class="text-2xl mb-5">Create account</header>
 
     <form (ngSubmit)="requestAccountCreation()" [formGroup]="registrationForm" class="flex flex-col gap-2">
-        <mat-form-field class="w-full">
-            <mat-label>email</mat-label>
+        <mat-form-field class="w-full" appearance="outline">
+            <mat-label>Email</mat-label>
+
             <input type="email" matInput formControlName="email" required>
-            @if (registrationForm.get('email')?.hasError('email')) {
-            <mat-error>Please enter a valid email address</mat-error>
-            }
+
             @if (registrationForm.get('email')?.hasError('required')) {
-            <mat-error>email is <strong>required</strong></mat-error>
+                <mat-error>Email is <strong>required</strong></mat-error>
+            }
+            @else if (registrationForm.get('email')?.hasError('email')) {
+                <mat-error>Please enter a valid email address</mat-error>
+            }
+            @else if (registrationForm.get('email')?.hasError('emailAlreadyRegistered')) {
+                <mat-error>Email is already registered</mat-error>
             }
         </mat-form-field>
 
-        <mat-form-field class="w-full">
-            <mat-label>password</mat-label>
+        <mat-form-field class="w-full" appearance="outline">
+            <mat-label>password</mat-label >
             <input type="password" matInput formControlName="password" required>
             @if (registrationForm.get('password')?.hasError('minlength')) {
             <mat-error>Password must be 8 characters minimum</mat-error>
@@ -27,7 +32,7 @@
 
         <div class="flex flex-col items-center gap-3">
 
-            @if (showSpinner) {
+            @if (showSpinner()) {
             <div class="flex justify-center items-center w-10 h-10">
                 <mat-spinner class=""></mat-spinner>
             </div>

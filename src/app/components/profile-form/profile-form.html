@@ -2,20 +2,28 @@
 <h2 mat-dialog-title>Update your profile</h2>
 
 <mat-dialog-content>
-    <form [formGroup]="profileFormGroup" class="">
-        <mat-form-field appearance="outline" class="w-full">
+    <form [formGroup]="profileFormGroup" class="pt-1">
+        <mat-form-field appearance="outline" class="w-full mb-3">
             <mat-label>First name</mat-label>
             <input type="text" matInput formControlName="firstName" required>
             @if (profileFormGroup.get('firstName')?.hasError('required')) {
             <mat-error>first name is <strong>required</strong></mat-error>
             }
+            @else if(profileFormGroup.get('firstName')?.hasError('minlength') ||
+                     profileFormGroup.get('firstName')?.hasError('maxlength')) {
+            <mat-error>must have between 3 and 100 characters</mat-error>
+            }
         </mat-form-field>
 
-        <mat-form-field appearance="outline" class="w-full">
+        <mat-form-field appearance="outline" class="w-full mb-3">
             <mat-label>Last name</mat-label>
             <input type="text" matInput formControlName="lastName" required>
             @if (profileFormGroup.get('lastName')?.hasError('required')) {
             <mat-error>last name is <strong>required</strong></mat-error>
+            }
+            @else if(profileFormGroup.get('lastName')?.hasError('minlength') ||
+                     profileFormGroup.get('lastName')?.hasError('maxlength')) {
+            <mat-error>must have between 3 and 100 characters</mat-error>
             }
         </mat-form-field>
 

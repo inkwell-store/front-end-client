@@ -42,13 +42,13 @@ export class AddressForm implements OnInit {
     states: stateData[] = stateMap;
 
     addressFormGroup: FormGroup = new FormGroup({
-        name: new FormControl(''), //opt
-        street: new FormControl('', [Validators.required]),
-        number: new FormControl('', [Validators.required]),
-        city: new FormControl('', [Validators.required]),
-        state: new FormControl('', [Validators.required]),
-        postalCode: new FormControl('', [Validators.required]),
-        line: new FormControl(''), //opt
+        name: new FormControl(''), //optional
+        street: new FormControl('', [Validators.required, Validators.minLength(3), Validators.maxLength(100)]),
+        number: new FormControl('', [Validators.required, Validators.minLength(1), Validators.maxLength(20)]),
+        city: new FormControl('', [Validators.required, Validators.minLength(3), Validators.maxLength(100)]),
+        state: new FormControl('AL', [Validators.required]),
+        postalCode: new FormControl('', [Validators.required, Validators.minLength(3), Validators.maxLength(12)]),
+        line: new FormControl(''), //optional
         type: new FormControl<'SHIPPING' | 'BILLING' | 'BILLING_AND_SHIPPING'>('SHIPPING', [Validators.required])
     });
 

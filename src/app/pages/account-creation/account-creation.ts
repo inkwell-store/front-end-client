@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal, WritableSignal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
@@ -10,6 +10,7 @@ import { Credential } from '../../models/Credential';
 import { Router, RouterLink } from "@angular/router";
 import {MatDividerModule} from '@angular/material/divider';
 import { AuthService } from '../../services/auth-service';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 
 @Component({
@@ -23,15 +24,16 @@ export class AccountCreation {
     private readonly httpService: CredentialHttpService = inject(CredentialHttpService);
     private readonly authService: AuthService = inject(AuthService);
     private readonly routerService: Router = inject(Router);
+    private readonly snackBar: MatSnackBar = inject(MatSnackBar);
 
-    showSpinner: boolean = false;
+    showSpinner: WritableSignal<boolean> = signal(false);
 
     registrationForm: FormGroup = new FormGroup({
-        email: new FormControl('test@gmail.com', [
+        email: new FormControl('wilsondbarbosa@gmail.com', [
             Validators.required,
             Validators.email
         ]),
-        password: new FormControl('test@gmail.com', [
+        password: new FormControl('wilsondbarbosa@gmail.com', [
             Validators.required,
             Validators.minLength(8)
         ])
@@ -40,16 +42,30 @@ export class AccountCreation {
     requestAccountCreation(): void {
 
         if (this.registrationForm.valid) {
-            this.showSpinner = true;
+            this.showSpinner.set(true);
 
             let credential: Credential = this.registrationForm.value as Credential;
+
             this.httpService.registerCredential(credential).subscribe({
                 next: (response) => {
-                    this.showSpinner = false;
+                    this.showSpinner.set(false);
                     this.authService.initiateSession(response.token);
                     this.routerService.navigateByUrl("home");
                 },
-                error: (err) => { console.log(err) }
+                error: (err) => {
+                    console.log(err);
+                    this.showSpinner.set(false);
+
+                    this.registrationForm.get('email')?.setErrors({
+                        emailAlreadyRegistered: true
+                    });
+
+                    this.snackBar.open("account creation failed", undefined, {
+                        panelClass: ['errorSnackBar'],
+                        horizontalPosition: "end",
+                        verticalPosition: "top",
+                    });
+                }
 
             });
         }
@@ -58,6 +74,7 @@ export class AccountCreation {
 
     clearForm(): void {
         this.registrationForm.reset();
-        this.showSpinner = false;
+        this.showSpinner.set(false);
     }
+
 }

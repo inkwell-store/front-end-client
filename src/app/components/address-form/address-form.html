@@ -8,29 +8,60 @@
 
 <mat-dialog-content>
 
-    <form [formGroup]="addressFormGroup" class="">
+    <form [formGroup]="addressFormGroup" class="grid grid-cols-2 gap-1 pt-1">
 
-        <mat-form-field class="w-full">
+        <mat-form-field class="w-full col-span-2" appearance="outline">
             <mat-label>name</mat-label>
             <input matInput formControlName="name">
         </mat-form-field>
 
-        <mat-form-field class="w-full">
+        <mat-form-field class="w-full col-span-2" appearance="outline">
             <mat-label>street</mat-label>
             <input matInput formControlName="street">
+            @if(addressFormGroup.get('street')?.hasError('required')) {
+                <mat-error>street is required</mat-error>
+            }@else if(addressFormGroup.get('street')?.hasError('minlength') || addressFormGroup.get('street')?.hasError('maxlength')) {
+                <mat-error>street must be between 3 and 100 characters</mat-error>
+            }
         </mat-form-field>
 
-        <mat-form-field class="w-full">
-            <mat-label>number</mat-label>
-            <input matInput formControlName="number">
-        </mat-form-field>
-
-        <mat-form-field class="w-full">
+        <mat-form-field class="w-full col-span-2 sm:col-span-1 sm:pe-3" appearance="outline">
             <mat-label>city</mat-label>
             <input matInput formControlName="city">
+            @if(addressFormGroup.get('city')?.hasError('required')) {
+                <mat-error>city is required</mat-error>
+            }@else if(addressFormGroup.get('city')?.hasError('minlength') || addressFormGroup.get('city')?.hasError('maxlength')) {
+                <mat-error>city must be between 3 and 100 characters</mat-error>
+            }
         </mat-form-field>
 
-        <mat-form-field class="w-full">
+        <mat-form-field class="w-full col-span-2 sm:col-span-1" appearance="outline">
+            <mat-label>number</mat-label>
+            <input matInput formControlName="number">
+            @if(addressFormGroup.get('number')?.hasError('required')) {
+                <mat-error>number is required</mat-error>
+            }@else if(addressFormGroup.get('number')?.hasError('minlength') || addressFormGroup.get('number')?.hasError('maxlength')) {
+                <mat-error>number must be between 1 and 20 characters</mat-error>
+            }
+        </mat-form-field>
+
+
+        <mat-form-field class="w-full col-span-2 sm:col-span-1 sm:pe-3" appearance="outline">
+            <mat-label>line</mat-label>
+            <input matInput formControlName="line">
+        </mat-form-field>
+
+        <mat-form-field class="w-full col-span-2 sm:col-span-1" appearance="outline">
+            <mat-label>postal code</mat-label>
+            <input matInput formControlName="postalCode">
+            @if(addressFormGroup.get('postalCode')?.hasError('required')) {
+                <mat-error>postal code is required</mat-error>
+            }@else if(addressFormGroup.get('postalCode')?.hasError('minlength') || addressFormGroup.get('postalCode')?.hasError('maxlength')) {
+                <mat-error>postal code must be between 3 and 12 characters</mat-error>
+            }
+        </mat-form-field>
+
+        <mat-form-field class="w-full col-span-2 sm:col-span-1 sm:pe-3" appearance="outline">
             <mat-label>state</mat-label>
             <mat-select formControlName="state">
                 @for(state of states; track state) {
@@ -39,17 +70,7 @@
             </mat-select>
         </mat-form-field>
 
-        <mat-form-field class="w-full">
-            <mat-label>postal code</mat-label>
-            <input matInput formControlName="postalCode">
-        </mat-form-field>
-
-        <mat-form-field class="w-full">
-            <mat-label>line</mat-label>
-            <input matInput formControlName="line">
-        </mat-form-field>
-
-        <mat-form-field class="w-full">
+        <mat-form-field class="w-full col-span-2 sm:col-span-1" appearance="outline">
             <mat-label>type</mat-label>
             <mat-select formControlName="type">
                 <mat-option [value]="'SHIPPING'">shipping</mat-option>
