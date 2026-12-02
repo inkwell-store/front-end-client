@@ -1,4 +1,4 @@
-import { Component, inject, OnDestroy, OnInit, signal, Signal, WritableSignal } from '@angular/core';
+import { Component, ElementRef, HostListener, inject, OnDestroy, OnInit, signal, Signal, ViewChild, WritableSignal } from '@angular/core';
 import { MatIcon, MatIconModule } from '@angular/material/icon';
 import { AuthService } from '../../services/auth-service';
 import { Subscription } from 'rxjs';
@@ -10,10 +10,12 @@ import { ProfileProperties } from '../../models/customer-profile-models';
 import { UserProfileImagePipe } from '../../pipes/user-profile-image-pipe';
 import { CredentialHttpService } from '../../services/credential-http-service';
 import { ProfileServiceCache } from '../../services/profile-service-cache';
+import { MatCard } from '@angular/material/card';
+import { MatRipple } from '@angular/material/core';
 
 @Component({
     selector: 'app-main-nav-bar',
-    imports: [MatIconModule, RouterLink, MatIcon, MatMenuModule, MatDivider, UserProfileImagePipe],
+    imports: [MatIconModule, RouterLink, MatIcon, MatMenuModule, MatDivider, UserProfileImagePipe, MatCard, MatRipple],
     templateUrl: './main-nav-bar.html',
     styleUrl: './main-nav-bar.css',
 })
@@ -30,6 +32,23 @@ export class MainNavBar implements OnInit, OnDestroy {
         // { name: "Dashboard", path: "dashboard" }
     ];
 
+    @ViewChild('userMenu')
+    userMenu!: ElementRef<HTMLElement>;
+
+    @HostListener('document:click', ['$event'])
+    onDocumentClick(event: MouseEvent): void {
+        if (!this.userMenu?.nativeElement.contains(event.target as Node)) {
+            this.isCardOpen.set(false);
+        }
+    }
+
+    authNavItems = [
+        { path: "dashboard/profile", name: "Profile"},
+        { path: "dashboard/addresses", name: "Addresses"},
+        { path: "dashboard/settings", name: "Settings"},
+    ]
+
+    isCardOpen: WritableSignal<boolean> = signal<boolean>(false);
     userAuthenticated: WritableSignal<boolean> = signal<boolean>(false);
     userPhoto: WritableSignal<string | undefined | null> = signal(undefined);
     userEmail: WritableSignal<string | undefined | null> = signal(undefined);
@@ -83,6 +102,10 @@ export class MainNavBar implements OnInit, OnDestroy {
                 this.routerService.navigateByUrl("home");
             }
         })
+    }
+
+    toggleCard(): void {
+        this.isCardOpen.update(value => !value);
     }
 
 }

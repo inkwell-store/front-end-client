@@ -1,4 +1,4 @@
-<nav class="bg-(--mat-sys-primary) py-4 px-7 text-(--mat-sys-on-primary) flex justify-between items-center">
+<nav class="bg-(--mat-sys-primary) py-4 px-7 text-(--mat-sys-on-primary) flex justify-between items-center relative">
 
     <a routerLink="home" class="flex items-center gap-2">
         <mat-icon fontIcon="menu_book"></mat-icon>
@@ -13,34 +13,50 @@
         }
     </ul>
 
-    @if(userAuthenticated()) {
-    <div class="flex items-center cursor-pointer" [matMenuTriggerFor]="menu">
-        <div class="w-7 h-7 rounded-full overflow-hidden">
-            <img [src]='userPhoto() | userProfileImage' alt="profile picture" class="h-full w-full object-cover" />
+    <div #userMenu>
+        @if(userAuthenticated()) {
+        <div class="flex items-center cursor-pointer" (click)="toggleCard()">
+            <div class="w-7 h-7 rounded-full overflow-hidden">
+                <img [src]='userPhoto() | userProfileImage' alt="profile picture" class="h-full w-full object-cover" />
+            </div>
+            <p class="text-xs ms-3">{{userEmail()}}</p>
+            @if (isCardOpen()) {
+                <mat-icon fontIcon="arrow_drop_up"></mat-icon>
+            }@else {
+                <mat-icon fontIcon="arrow_drop_down"></mat-icon>
+            }
+
         </div>
-        <p class="text-xs ms-3">{{userEmail()}}</p>
-        <mat-icon fontIcon="arrow_drop_down"></mat-icon>
+
+        @if (isCardOpen()) {
+        <div class="absolute right-5 top-13 z-10">
+            <mat-card class="p-2 w-57">
+                @for (item of authNavItems; track $index) {
+                <a [routerLink]="item.path"
+                   class="flex items-center p-2.5 hover:bg-(--mat-sys-primary-fixed) rounded-lg text-(--mat-sys-primary)"
+                   matRipple
+                   (click)="toggleCard()"
+                >
+                    <span>{{item.name}}</span>
+                </a>
+                }
+                <mat-divider></mat-divider>
+                <button (click)="logout()" class="flex items-center text-(--mat-sys-primary) justify-center py-3 gap-2 hover:cursor-pointer" matRipple>
+                    <mat-icon fontIcon="logout"></mat-icon>
+                    <span>logout</span>
+                </button>
+            </mat-card>
+        </div>
+        }
+
+        }@else {
+        <p>
+            <a routerLink="login" class="hover:underline">login</a>
+            <span class="mx-2">|</span>
+            <a routerLink="create-account" class="hover:underline">register</a>
+        </p>
+        }
     </div>
 
-    <mat-menu #menu>
-        <a routerLink="dashboard" mat-menu-item>
-            <mat-icon fontIcon="dashboard"></mat-icon>
-            <span>Dashboard</span>
-        </a>
-        <mat-divider></mat-divider>
-        <button mat-menu-item (click)="logout()">
-            <mat-icon fontIcon="logout"></mat-icon>
-            <span>logout</span>
-        </button>
-    </mat-menu>
-
-    }@else {
-    <p>
-        <a routerLink="login" class="hover:underline">login</a>
-        <span class="mx-2">|</span>
-        <a routerLink="create-account" class="hover:underline">register</a>
-    </p>
-    }
-
-
 </nav>
+
