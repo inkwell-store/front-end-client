@@ -18,6 +18,7 @@
     @include mat.fab-overrides((
         extended-container-shape: 8px
     ));
+
 }
 
 .errorSnackBar {
@@ -32,6 +33,17 @@
         supporting-text-color: white,
         container-color: oklch(53.2% 0.157 131.589) // tailwind's red-600
     ));
+}
+
+.lightYellowColoredIcon {
+    @include mat.icon-overrides((
+        color: oklch(92.4% 0.12 95.746)
+    ));
+}
+
+// I should use this for icons injected as material icons
+.lightYellowColoredSvg {
+    color: oklch(92.4% 0.12 95.746)
 }
 
 html {
@@ -64,4 +76,10 @@ body {
   // Reset the user agent margin.
   margin: 0;
   height: 100%;
+}
+
+.parisienne-regular {
+  font-family: "Parisienne", cursive;
+  font-weight: 400;
+  font-style: normal;
 }

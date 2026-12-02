@@ -1,23 +1,29 @@
 <footer class="bg-(--mat-sys-primary) text-white flex flex-col items-center py-8">
 
-    <mat-icon fontIcon="menu_book"></mat-icon>
-    <p>Book e-commerce</p>
+    <mat-icon fontIcon="menu_book" class="lightYellowColoredIcon"></mat-icon>
+    <p class="parisienne-regular text-3xl mt-2 text-amber-200">Inkwell Store</p>
 
     <div class="flex gap-4 items-center align-middle my-7">
         <a href="https://github.com/inkwell-store" target="_blank" class="flex items-center gap-2">
             <mat-icon svgIcon="github"></mat-icon>
-            <span>source code</span>
+            <span class="hidden sm:block">source code</span>
         </a>
 
-        <p>|</p>
+        <p class="hidden sm:block">|</p>
 
         <a href="https://wilson-barbosa.github.io/my-page/" target="_blank" class="flex items-center gap-2">
             <mat-icon fontIcon="person"></mat-icon>
-            <span>about the creator</span>
+            <span class="hidden sm:block">about the creator</span>
         </a>
 
     </div>
 
-    <p class="text-xs">Created by Wilson Diego Barbosa · © {{currentYear}} Inkwell Book Store</p>
+    <mat-divider></mat-divider>
+
+    <p class="text-xs flex flex-col items-center gap-5 sm:flex-row sm:gap-3 mt-2">
+        <span class="">Created by Wilson Diego Barbosa</span>
+        <span class="hidden sm:block">·</span>
+        <span>© {{currentYear}} Inkwell Book Store</span>
+    </p>
 
 </footer>

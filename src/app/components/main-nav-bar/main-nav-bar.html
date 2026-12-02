@@ -1,25 +1,28 @@
-<nav class="bg-(--mat-sys-primary) py-4 px-7 text-(--mat-sys-on-primary) flex justify-between items-center relative">
+<nav class="bg-(--mat-sys-primary) py-2 px-3 sm:py-4 sm:px-7 text-(--mat-sys-on-primary) flex justify-end md:justify-between items-center relative">
 
-    <a routerLink="home" class="flex items-center gap-2">
-        <mat-icon fontIcon="menu_book"></mat-icon>
-        <span>Inkwell</span>
+    <a routerLink="home" class="hidden md:flex items-center gap-2">
+        <span class="parisienne-regular text-2xl text-amber-200">Inkwell Store</span>
     </a>
 
-    <ul class="list-none text-(--mat-sys-on-primary) flex gap-7">
+    <ul class="hidden md:flex gap-7 list-none text-(--mat-sys-on-primary) ">
         @for (item of navItems; track $index) {
         <li>
-            <a [routerLink]="item.path" class="hover:underline">{{item.name}}</a>
+            <a [routerLink]="item.path" class="hover:text-amber-200">{{item.name}}</a>
         </li>
         }
     </ul>
 
-    <div #userMenu>
+    <div #userMenu class="align-self-end">
+
         @if(userAuthenticated()) {
         <div class="flex items-center cursor-pointer" (click)="toggleCard()">
+
             <div class="w-7 h-7 rounded-full overflow-hidden">
                 <img [src]='userPhoto() | userProfileImage' alt="profile picture" class="h-full w-full object-cover" />
             </div>
-            <p class="text-xs ms-3">{{userEmail()}}</p>
+
+            <p class="text-xs ms-3 hidden md:block">{{userEmail()}}</p>
+
             @if (isCardOpen()) {
                 <mat-icon fontIcon="arrow_drop_up"></mat-icon>
             }@else {
@@ -29,8 +32,29 @@
         </div>
 
         @if (isCardOpen()) {
-        <div class="absolute right-5 top-13 z-10">
+        <div class="absolute right-5 top-13 z-13">
+
             <mat-card class="p-2 w-57">
+
+                <div class="block md:hidden">
+                    <p class="parisienne-regular text-2xl p-2.5 text-(--mat-sys-primary)">Inkwell Store</p>
+
+                    <mat-divider></mat-divider>
+
+                    @for (item of navItems; track $index) {
+                        <a [routerLink]="item.path"
+                        class="flex items-center p-2.5 hover:bg-(--mat-sys-primary-fixed) rounded-lg text-(--mat-sys-primary)"
+                        matRipple
+                        (click)="toggleCard()"
+                        >
+                            <span>{{item.name}}</span>
+                        </a>
+                    }
+
+                    <mat-divider></mat-divider>
+                </div>
+
+
                 @for (item of authNavItems; track $index) {
                 <a [routerLink]="item.path"
                    class="flex items-center p-2.5 hover:bg-(--mat-sys-primary-fixed) rounded-lg text-(--mat-sys-primary)"
@@ -40,11 +64,15 @@
                     <span>{{item.name}}</span>
                 </a>
                 }
+
                 <mat-divider></mat-divider>
+
                 <button (click)="logout()" class="flex items-center text-(--mat-sys-primary) justify-center py-3 gap-2 hover:cursor-pointer" matRipple>
                     <mat-icon fontIcon="logout"></mat-icon>
                     <span>logout</span>
+
                 </button>
+
             </mat-card>
         </div>
         }
@@ -59,4 +87,3 @@
     </div>
 
 </nav>
-

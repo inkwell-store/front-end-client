@@ -1,14 +1,39 @@
-<div class="flex items-start">
+<div class="flex min-h-screen">
+
+    <div #menuIcon class="fixed left-2 top-2 z-10 md:hidden" (click)="openNavBar()">
+        <button matMiniFab >
+            <mat-icon>menu</mat-icon>
+        </button>
+    </div>
 
     <!-- Navigation -->
-    <nav class="hidden md:block sticky top-0 h-screen w-64 shrink-0 overflow-y-auto bg-(--mat-sys-primary-fixed)">
+    <nav #sideBar
+         class="w-64 shrink-0 overflow-y-auto bg-(--mat-sys-primary-fixed) z-11"
+         [ngClass]="{
+                        'block' : reachedMDBreakpoint(),
+                        'fixed top-0 left-0 h-screen' : isSideBarOpen(),
+                        'hidden' : !isSideBarOpen() && !reachedMDBreakpoint()
+                    }">
+
         <ul class="flex flex-col gap-3 py-3 px-4">
+
+            <li class="block md:hidden">
+                <button class="flex items-center gap-4 w-full cursor-pointer px-4 py-3 rounded-lg text-(--mat-sys-primary)"
+                        (click)="closeNavbar()"
+                        matRipple
+                >
+                    <mat-icon>menu</mat-icon>
+                    <span class="font-medium">Inkwell</span>
+                </button>
+            </li>
+
             @for (item of navItems; track $index) {
                 <li>
                     <a [routerLink]="item.link"
-                       routerLinkActive="bg-(--mat-sys-primary) text-white"
+                       routerLinkActive="bg-(--mat-sys-primary) text-amber-100"
                        matRipple
                        class="flex items-center gap-4 w-full cursor-pointer px-4 py-3 rounded-lg text-(--mat-sys-primary)"
+                       (click)="closeNavbar()"
                     >
                         <mat-icon [fontIcon]="item.iconName"></mat-icon>
                         <span>{{ item.name }}</span>

@@ -5,7 +5,7 @@ import { DomSanitizer } from '@angular/platform-browser';
 
 @Component({
     selector: 'app-footer',
-    imports: [MatIcon],
+    imports: [MatIcon, MatDivider],
     templateUrl: './footer.html',
     styleUrl: './footer.css',
 })
