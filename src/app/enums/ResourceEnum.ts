@@ -10,5 +10,6 @@ export enum ResourceEnum {
     ADDRESS = "addresses",
     REFRESH = "refresh",
     PROFILE = "profile",
-    LOGOUT = "logout"
+    LOGOUT = "logout",
+    EMAIL = "email"
 }

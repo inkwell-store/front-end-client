@@ -5,6 +5,7 @@ import { Credential } from '../models/Credential';
 import { JwtTokenResponse } from '../models/JwtTokenResponse';
 import { environment } from '../../environments/environment';
 import { ResourceEnum } from '../enums/ResourceEnum';
+import { UpdatedUserEmail } from '../models/UpdatedUserEmail';
 
 @Service()
 export class CredentialHttpService {
@@ -52,6 +53,10 @@ export class CredentialHttpService {
 
     logout(): Observable<void> {
         return this.httpClient.post<void>(this.BASE_URL + ResourceEnum.LOGOUT, null, { withCredentials: true });
+    }
+
+    updateUserEmail(body: UpdatedUserEmail): Observable<void> {
+        return this.httpClient.patch<void>(`${this.BASE_URL}${ResourceEnum.ME}/${ResourceEnum.EMAIL}`, body);
     }
 
 }

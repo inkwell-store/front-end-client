@@ -3,7 +3,7 @@
     <header class="text-2xl mb-5">Login</header>
 
     <form (ngSubmit)="requestLogin()" [formGroup]="loginFormGroup" class="flex flex-col gap-2">
-        <mat-form-field class="w-full" appearance="outline">
+        <mat-form-field class="w-full compact-outline-field" appearance="outline">
             <mat-label>email</mat-label>
             <input type="email" matInput formControlName="email" required>
             @if (loginFormGroup.get('email')?.hasError('email')) {
@@ -17,7 +17,7 @@
             }
         </mat-form-field>
 
-        <mat-form-field class="w-full" appearance="outline">
+        <mat-form-field class="w-full compact-outline-field" appearance="outline">
             <mat-label>password</mat-label>
             <input type="password" matInput formControlName="password" required>
             @if (loginFormGroup.get('password')?.hasError('minlength')) {
@@ -27,7 +27,6 @@
             <mat-error>password is <strong>required</strong></mat-error>
             }
         </mat-form-field>
-
 
         <div class="flex flex-col items-center gap-3">
 

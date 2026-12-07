@@ -1,8 +1,50 @@
-<div class="flex flex-col gap-5">
-    <div>
-        <b>Email:</b>
-        <p>{{userEmail()}}</p>
+<h1 class="text-xl md:text-3xl">Settings</h1>
+
+<div class="flex flex-col gap-5 mt-3">
+
+
+    <div class="flex gap-2" [ngClass]="{'hidden' : showForm()}">
+        <div>
+            <b>Email:</b>
+            <p>{{userEmail()}}</p>
+        </div>
+
+        <button matIconButton (click)="openForm()">
+            <mat-icon fontIcon="edit"></mat-icon>
+        </button>
     </div>
+
+
+    <div class="flex justify-center items-center w-10 h-10 m-auto md:m-0" [ngClass]="{'hidden': !showSpinner()}">
+        <mat-spinner class=""></mat-spinner>
+    </div>
+
+
+    <form (ngSubmit)="updateEmail()" [formGroup]="emailUpdateFormGroup"
+          [ngClass]="{'hidden': !showForm()}"
+    >
+
+        <mat-form-field appearance="outline" class="w-full sm:max-w-xs compact-outline-field">
+            <mat-label>new email</mat-label>
+            <input type="email" matInput formControlName="email" required>
+            @if(emailUpdateFormGroup.get('email')?.hasError('required')) {
+                <mat-error>email is required</mat-error>
+            }
+            @else if(emailUpdateFormGroup.get('email')?.hasError('email')) {
+                <mat-error>enter a valid email</mat-error>
+            }
+            @else if(emailUpdateFormGroup.get('email')?.hasError('emailAlreadyRegistered')) {
+                <mat-error>email is already taken</mat-error>
+            }
+        </mat-form-field>
+
+        <div class="flex flex-col sm:flex-row gap-2 mt-2">
+            <button matButton="filled" type="submit" >save</button>
+            <button matButton="tonal" type="reset" (click)="abortUpdate()">cancel</button>
+        </div>
+
+    </form>
+
 </div>
 
 <div class="my-6">

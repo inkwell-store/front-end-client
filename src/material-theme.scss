@@ -16,7 +16,8 @@
     ));
 
     @include mat.fab-overrides((
-        extended-container-shape: 8px
+        extended-container-shape: 8px,
+        extended-container-height: 48px
     ));
 
 }
@@ -44,6 +45,14 @@
 // I should use this for icons injected as material icons
 .lightYellowColoredSvg {
     color: oklch(92.4% 0.12 95.746)
+}
+
+
+.compact-outline-field {
+    @include mat.form-field-overrides((
+        container-height: 38px,
+        container-vertical-padding: 9px,
+    ));
 }
 
 html {
