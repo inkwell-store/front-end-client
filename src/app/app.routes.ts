@@ -8,11 +8,14 @@ import { CustomerProfile } from './pages/customer-profile/customer-profile';
 import { CustomerSettings } from './pages/customer-settings/customer-settings';
 import { NotFound } from './pages/not-found/not-found';
 import { userAuthenticatedGuard } from './guards/user-authenticated-guard';
+import { Author } from './pages/author/author';
 
 export const routes: Routes = [
+
     { path: 'login', component: Login },
     { path: 'create-account', component: AccountCreation },
     { path: 'home', component: Home },
+    { path: 'authors', component: Author },
 
     {
         path: 'dashboard',
