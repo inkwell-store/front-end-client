@@ -28,7 +28,7 @@ export class MainNavBar implements OnInit, OnDestroy {
     private readonly profileService: ProfileServiceCache = inject(ProfileServiceCache);
 
     readonly navItems = [
-        { name: "Home", path: "home" },
+        { name: "Home", path: "/store/home" },
         // { name: "Dashboard", path: "dashboard" }
     ];
 
@@ -43,9 +43,9 @@ export class MainNavBar implements OnInit, OnDestroy {
     }
 
     authNavItems = [
-        { path: "dashboard/profile", name: "Profile"},
-        { path: "dashboard/addresses", name: "Addresses"},
-        { path: "dashboard/settings", name: "Settings"},
+        { path: "/dashboard/profile", name: "Profile"},
+        { path: "/dashboard/addresses", name: "Addresses"},
+        { path: "/dashboard/settings", name: "Settings"},
     ]
 
     isCardOpen: WritableSignal<boolean> = signal<boolean>(false);
@@ -99,7 +99,7 @@ export class MainNavBar implements OnInit, OnDestroy {
             next: () => {
                 this.authService.clearSession();
                 this.profileService.clearUserProfile();
-                this.routerService.navigateByUrl("home");
+                this.routerService.navigateByUrl("/store/home");
             }
         })
     }

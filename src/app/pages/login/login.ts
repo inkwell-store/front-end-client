@@ -12,20 +12,22 @@ import { ActivatedRoute, Router, RouterLink } from "@angular/router";
 import { AuthService } from '../../services/auth-service';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { HttpErrorEnum } from '../../enums/HttpErrorEnum';
+import { MatIcon } from '@angular/material/icon';
 
 @Component({
     selector: 'app-login',
     imports: [
-        RouterLink,
-        MatDividerModule,
-        MatCardModule,
-        MatButtonModule,
-        MatInputModule,
-        MatFormFieldModule,
-        ReactiveFormsModule,
-        MatProgressSpinnerModule,
-        MatSnackBarModule
-    ],
+    RouterLink,
+    MatDividerModule,
+    MatCardModule,
+    MatButtonModule,
+    MatInputModule,
+    MatFormFieldModule,
+    ReactiveFormsModule,
+    MatProgressSpinnerModule,
+    MatSnackBarModule,
+    MatIcon
+],
     templateUrl: './login.html',
     styleUrl: './login.css',
 })
@@ -37,9 +39,11 @@ export class Login implements OnInit {
     private readonly activatedRoute: ActivatedRoute = inject(ActivatedRoute);
     private readonly snackBar = inject(MatSnackBar);
 
+    readonly currentYear: number = new Date().getFullYear();
     private redirectToAfterLogin: string | null = null;
 
     showSpinner: WritableSignal<boolean> = signal(false);
+    showPassword: WritableSignal<boolean> = signal(false);
 
     loginFormGroup: FormGroup = new FormGroup({
         email: new FormControl('', [
@@ -70,7 +74,7 @@ export class Login implements OnInit {
 
                     // then I redirect the user to home page or from his original url
                     if (this.redirectToAfterLogin === null) {
-                        this.routerService.navigateByUrl("home");
+                        this.routerService.navigateByUrl("/store/home");
                     } else {
                         this.routerService.navigateByUrl(this.redirectToAfterLogin);
                     }
@@ -101,6 +105,11 @@ export class Login implements OnInit {
 
     clearForm(): void {
         this.loginFormGroup.reset();
+        this.showPassword.set(false);
+    }
+
+    togglePassword(): void {
+        this.showPassword.set(!this.showPassword());
     }
 
 }

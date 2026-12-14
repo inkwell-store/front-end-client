@@ -36,7 +36,7 @@ export const failedRefreshAccessTokenInterceptor: HttpInterceptorFn = (req, next
 
                     dialog.afterClosed().subscribe({
                         next: () => {
-                            routerService.navigate(['login'], {
+                            routerService.navigate(['/auth/login'], {
                                 queryParams: {
                                     // for a url like: localhost:4200/dashboard/profile
                                     // returns: dashboard/profile (without the preceeding /)

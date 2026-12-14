@@ -1,6 +1,6 @@
 <nav class="bg-(--mat-sys-primary) py-2 px-3 sm:py-4 sm:px-7 text-(--mat-sys-on-primary) flex justify-end md:justify-between items-center relative">
 
-    <a routerLink="home" class="hidden md:flex items-center gap-2">
+    <a routerLink="/store/home" class="hidden md:flex items-center gap-2">
         <span class="parisienne-regular text-2xl text-amber-200">Inkwell Store</span>
     </a>
 
@@ -79,9 +79,9 @@
 
         }@else {
         <p>
-            <a routerLink="login" class="hover:underline">login</a>
+            <a routerLink="/auth/login" class="hover:underline">login</a>
             <span class="mx-2">|</span>
-            <a routerLink="create-account" class="hover:underline">register</a>
+            <a routerLink="/auth/create-account" class="hover:underline">register</a>
         </p>
         }
     </div>

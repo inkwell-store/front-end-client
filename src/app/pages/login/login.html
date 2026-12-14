@@ -1,53 +1,74 @@
-<mat-card appearance="outlined" class="p-4 my-10 mx-auto max-w-xs">
+<div class="flex h-screen">
 
-    <header class="text-2xl mb-5">Login</header>
+    <div class="bg-(--mat-sys-primary) hidden lg:flex lg:flex-col lg:items-center lg:justify-center lg:gap-4 w-1/2">
 
-    <form (ngSubmit)="requestLogin()" [formGroup]="loginFormGroup" class="flex flex-col gap-2">
-        <mat-form-field class="w-full compact-outline-field" appearance="outline">
-            <mat-label>email</mat-label>
-            <input type="email" matInput formControlName="email" required>
-            @if (loginFormGroup.get('email')?.hasError('email')) {
-            <mat-error>Please enter a valid email address</mat-error>
-            }
-            @else if (loginFormGroup.get('email')?.hasError('required')) {
-            <mat-error>email is <strong>required</strong></mat-error>
-            }
-            @else if(loginFormGroup.get('email')?.hasError('accountNotRegistered')) {
-            <mat-error>account does not exist</mat-error>
-            }
-        </mat-form-field>
+        <a routerLink="/store" >
+            <span class="parisienne-regular text-5xl text-amber-200">Inkwell Store</span>
+        </a>
 
-        <mat-form-field class="w-full compact-outline-field" appearance="outline">
-            <mat-label>password</mat-label>
-            <input type="password" matInput formControlName="password" required>
-            @if (loginFormGroup.get('password')?.hasError('minlength')) {
-            <mat-error>Password must be 8 characters minimum</mat-error>
-            }
-            @if (loginFormGroup.get('password')?.hasError('required')) {
-            <mat-error>password is <strong>required</strong></mat-error>
-            }
-        </mat-form-field>
+        <p class="text-xs flex flex-col items-center gap-5 sm:flex-row sm:gap-3 mt-2 text-amber-200">
+            <span class="">Created by Wilson Diego Barbosa</span>
+            <span class="hidden sm:block">·</span>
+            <span>© {{currentYear}} Inkwell Book Store</span>
+         </p>
 
-        <div class="flex flex-col items-center gap-3">
-
-            @if (showSpinner()) {
-            <div class="flex justify-center items-center w-10 h-10">
-                <mat-spinner class=""></mat-spinner>
-            </div>
-            }@else {
-            <button class="w-full" matButton="filled" type="submit">login</button>
-            <button class="w-full" type="reset" matButton="tonal" (click)="clearForm()">cancel</button>
-            }
-
-        </div>
-    </form>
-
-    <div class="my-4">
-        <mat-divider></mat-divider>
     </div>
 
-    <p class="text-center text-sm" >
-        or click here to <a class="underline" routerLink="/create-account">register</a>
-    </p>
+    <mat-card appearance="outlined" class="p-4 w-full lg:w-1/2 m-auto max-w-xs">
 
-</mat-card>
+        <header class="text-2xl mb-5">Login</header>
+
+        <form (ngSubmit)="requestLogin()" [formGroup]="loginFormGroup" class="flex flex-col gap-2">
+            <mat-form-field class="w-full compact-outline-field" appearance="outline">
+                <mat-label>email</mat-label>
+                <input type="email" matInput formControlName="email" required>
+                @if (loginFormGroup.get('email')?.hasError('email')) {
+                <mat-error>Please enter a valid email address</mat-error>
+                }
+                @else if (loginFormGroup.get('email')?.hasError('required')) {
+                <mat-error>email is <strong>required</strong></mat-error>
+                }
+                @else if(loginFormGroup.get('email')?.hasError('accountNotRegistered')) {
+                <mat-error>account does not exist</mat-error>
+                }
+            </mat-form-field>
+
+            <mat-form-field class="w-full compact-outline-field" appearance="outline">
+                <mat-label>password</mat-label>
+                <input [type]="showPassword() ? 'text' : 'password' " matInput formControlName="password" required>
+                @if (loginFormGroup.get('password')?.hasError('minlength')) {
+                <mat-error>Password must be 8 characters minimum</mat-error>
+                }
+                @if (loginFormGroup.get('password')?.hasError('required')) {
+                <mat-error>password is <strong>required</strong></mat-error>
+                }
+                <button matSuffix class="pe-2 hover:cursor-pointer" type="button" (click)="togglePassword()">
+                    <mat-icon>{{ showPassword() ? 'visibility_off' : 'visibility' }}</mat-icon>
+                </button>
+            </mat-form-field>
+
+            <div class="flex flex-col items-center gap-3">
+
+                @if (showSpinner()) {
+                <div class="flex justify-center items-center w-10 h-10">
+                    <mat-spinner class=""></mat-spinner>
+                </div>
+                }@else {
+                <button class="w-full" matButton="filled" type="submit">login</button>
+                <button class="w-full" type="reset" matButton="tonal" (click)="clearForm()">cancel</button>
+                }
+
+            </div>
+        </form>
+
+        <div class="my-4">
+            <mat-divider></mat-divider>
+        </div>
+
+        <p class="text-center text-sm" >
+            or click here to <a class="underline" routerLink="/auth/create-account">register</a>
+        </p>
+
+    </mat-card>
+
+</div>

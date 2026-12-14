@@ -15,6 +15,8 @@
                         'hidden' : !isSideBarOpen() && !reachedMDBreakpoint()
                     }">
 
+        <p class="parisienne-regular text-center mt-5 text-2xl text-(--mat-sys-primary)">Inkwell Store</p>
+
         <ul class="flex flex-col gap-3 py-3 px-4">
 
             <li class="block md:hidden">
@@ -30,7 +32,7 @@
             @for (item of navItems; track $index) {
                 <li>
                     <a [routerLink]="item.link"
-                       routerLinkActive="bg-(--mat-sys-primary) text-amber-100"
+                       routerLinkActive="bg-(--mat-sys-primary) text-(--mat-sys-primary-fixed)"
                        matRipple
                        class="flex items-center gap-4 w-full cursor-pointer px-4 py-3 rounded-lg text-(--mat-sys-primary)"
                        (click)="closeNavbar()"

@@ -11,11 +11,12 @@ import { Router, RouterLink } from "@angular/router";
 import {MatDividerModule} from '@angular/material/divider';
 import { AuthService } from '../../services/auth-service';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatIcon } from '@angular/material/icon';
 
 
 @Component({
     selector: 'app-account-creation',
-    imports: [MatDividerModule, MatCardModule, MatButtonModule, MatInputModule, MatFormFieldModule, ReactiveFormsModule, MatProgressSpinnerModule, RouterLink],
+    imports: [MatDividerModule, MatCardModule, MatButtonModule, MatInputModule, MatFormFieldModule, ReactiveFormsModule, MatProgressSpinnerModule, RouterLink, MatIcon],
     templateUrl: './account-creation.html',
     styleUrl: './account-creation.css',
 })
@@ -26,7 +27,10 @@ export class AccountCreation {
     private readonly routerService: Router = inject(Router);
     private readonly snackBar: MatSnackBar = inject(MatSnackBar);
 
+    readonly currentYear: number = new Date().getFullYear();
+
     showSpinner: WritableSignal<boolean> = signal(false);
+    showPassword: WritableSignal<boolean> = signal(false);
 
     registrationForm: FormGroup = new FormGroup({
         email: new FormControl('wilsondbarbosa@gmail.com', [
@@ -50,7 +54,7 @@ export class AccountCreation {
                 next: (response) => {
                     this.showSpinner.set(false);
                     this.authService.initiateSession(response.token);
-                    this.routerService.navigateByUrl("home");
+                    this.routerService.navigateByUrl("/store/home");
                 },
                 error: (err) => {
                     console.log(err);
@@ -75,6 +79,12 @@ export class AccountCreation {
     clearForm(): void {
         this.registrationForm.reset();
         this.showSpinner.set(false);
+        this.showPassword.set(false);
+    }
+
+
+    togglePassword(): void {
+        this.showPassword.set(!this.showPassword());
     }
 
 }

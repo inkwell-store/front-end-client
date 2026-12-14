@@ -25,9 +25,9 @@ import { NgClass } from '@angular/common';
 export class CustomerDashboard implements OnInit{
 
     readonly navItems = [
-        { name: "Profile", link: "profile", iconName: "account_circle" },
-        { name: "Addresses", link: "addresses", iconName: "home_work" },
-        { name: "Settings", link: "settings", iconName: "settings"}
+        { name: "Profile", link: "/dashboard/profile", iconName: "account_circle" },
+        { name: "Addresses", link: "/dashboard/addresses", iconName: "home_work" },
+        { name: "Settings", link: "/dashboard/settings", iconName: "settings"}
     ]
 
     @ViewChild('sideBar')
