@@ -33,11 +33,11 @@ export class AccountCreation {
     showPassword: WritableSignal<boolean> = signal(false);
 
     registrationForm: FormGroup = new FormGroup({
-        email: new FormControl('wilsondbarbosa@gmail.com', [
+        email: new FormControl('', [
             Validators.required,
             Validators.email
         ]),
-        password: new FormControl('wilsondbarbosa@gmail.com', [
+        password: new FormControl('', [
             Validators.required,
             Validators.minLength(8)
         ])

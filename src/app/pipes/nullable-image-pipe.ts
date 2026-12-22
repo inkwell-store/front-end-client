@@ -1,9 +1,9 @@
 import { Pipe, PipeTransform } from '@angular/core';
 
 @Pipe({
-    name: 'userProfileImage',
+    name: 'nullableImagePipe',
 })
-export class UserProfileImagePipe implements PipeTransform {
+export class NullableImagePipe implements PipeTransform {
     transform(value: string | undefined | null, ...args: unknown[]): string {
         return (value === undefined || value === null) ? "image-placeholder.png" : value;
     }

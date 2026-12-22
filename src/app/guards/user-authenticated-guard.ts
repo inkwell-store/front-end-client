@@ -10,7 +10,7 @@ export const userAuthenticatedGuard: CanActivateFn = (route, state) => {
     console.log("user authenticated:" + authService.isUserAuthenticated());
 
     if(authService.isUserAuthenticated()) {
-        return router.createUrlTree(['/home']);
+        return router.createUrlTree(['/store']);
     }
 
     return true;

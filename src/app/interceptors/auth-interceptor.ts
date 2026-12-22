@@ -21,6 +21,7 @@ export const authInterceptor: HttpInterceptorFn = (
         `${BASE_URL}/${ResourceEnum.AUTH}/${ResourceEnum.REGISTER_ACCOUNT}`,
         `${BASE_URL}/${ResourceEnum.AUTH}/${ResourceEnum.REFRESH}`,
         `${BASE_URL}/${ResourceEnum.AUTH}/${ResourceEnum.LOGOUT}`,
+        `${BASE_URL}/${ResourceEnum.AUTHOR}`
     ];
 
     // console.log("request url: " + req.urlWithParams);

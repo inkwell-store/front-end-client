@@ -18,7 +18,7 @@
         <div class="flex items-center cursor-pointer" (click)="toggleCard()">
 
             <div class="w-7 h-7 rounded-full overflow-hidden">
-                <img [src]='userPhoto() | userProfileImage' alt="profile picture" class="h-full w-full object-cover" />
+                <img [src]='userPhoto() | nullableImagePipe' alt="profile picture" class="h-full w-full object-cover" />
             </div>
 
             <p class="text-xs ms-3 hidden md:block">{{userEmail()}}</p>

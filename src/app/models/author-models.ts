@@ -1,8 +1,8 @@
-export interface Author {
+export interface AuthorDetails {
     id: number
     name: string
-    bio: string
-    photo: string
-    dateOfBirth: string
-    dateOfDeath: string
+    bio?: string | null
+    photo?: string | null
+    dateOfBirth?: string | null
+    dateOfDeath?: string | null
 }

@@ -7,15 +7,15 @@ import { MatMenu, MatMenuModule } from '@angular/material/menu';
 import { MatDivider } from '@angular/material/divider';
 import { HttpCustomerService } from '../../services/http-customer-service';
 import { ProfileProperties } from '../../models/customer-profile-models';
-import { UserProfileImagePipe } from '../../pipes/user-profile-image-pipe';
 import { CredentialHttpService } from '../../services/credential-http-service';
 import { ProfileServiceCache } from '../../services/profile-service-cache';
 import { MatCard } from '@angular/material/card';
 import { MatRipple } from '@angular/material/core';
+import { NullableImagePipe } from '../../pipes/nullable-image-pipe';
 
 @Component({
     selector: 'app-main-nav-bar',
-    imports: [MatIconModule, RouterLink, MatIcon, MatMenuModule, MatDivider, UserProfileImagePipe, MatCard, MatRipple],
+    imports: [MatIconModule, RouterLink, MatIcon, MatMenuModule, MatDivider, NullableImagePipe, MatCard, MatRipple],
     templateUrl: './main-nav-bar.html',
     styleUrl: './main-nav-bar.css',
 })

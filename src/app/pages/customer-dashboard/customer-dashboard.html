@@ -1,10 +1,11 @@
-<div class="flex min-h-screen">
+<div #menuIcon class="sticky top-0 z-10 md:hidden bg-(--mat-sys-primary) p-1.5" (click)="openNavBar()">
+    <button matRipple class="flex gap-2 items-start text-(--mat-sys-primary-fixed)">
+        <mat-icon>menu</mat-icon>
+        <p class="parisienne-regular text-lg">Inkwell Store</p>
+    </button>
+</div>
 
-    <div #menuIcon class="fixed left-2 top-2 z-10 md:hidden" (click)="openNavBar()">
-        <button matMiniFab >
-            <mat-icon>menu</mat-icon>
-        </button>
-    </div>
+<div class="flex min-h-screen">
 
     <!-- Navigation -->
     <nav #sideBar
@@ -15,7 +16,10 @@
                         'hidden' : !isSideBarOpen() && !reachedMDBreakpoint()
                     }">
 
-        <p class="parisienne-regular text-center mt-5 text-2xl text-(--mat-sys-primary)">Inkwell Store</p>
+        <a routerLink="/store"
+           class="hidden md:block parisienne-regular text-center mt-6 mb-1 text-2xl text-(--mat-sys-primary)">
+            Inkwell Store
+        </a>
 
         <ul class="flex flex-col gap-3 py-3 px-4">
 
@@ -25,7 +29,7 @@
                         matRipple
                 >
                     <mat-icon>menu</mat-icon>
-                    <span class="font-medium">Inkwell</span>
+                    <p class="parisienne-regular text-2xl text-(--mat-sys-primary)">Inkwell Store</p>
                 </button>
             </li>
 

@@ -7,6 +7,7 @@ import { CustomerProfile } from './pages/customer-profile/customer-profile';
 import { CustomerSettings } from './pages/customer-settings/customer-settings';
 import { NotFound } from './pages/not-found/not-found';
 import { Author } from './pages/author/author';
+import { validNumberPathParameterGuard } from './guards/valid-number-path-parameter-guard';
 
 export const routes: Routes = [
 
@@ -28,7 +29,8 @@ export const routes: Routes = [
         children: [
             { path: '', redirectTo: 'home', pathMatch: 'full'},
             { path: 'home', component: Home },
-            { path: 'authors', component: Author },
+            { path: 'authors', redirectTo: 'home', pathMatch: 'full'},
+            { path: 'authors/:author-id', component: Author, canActivate: [validNumberPathParameterGuard], },
         ]
     },
 
